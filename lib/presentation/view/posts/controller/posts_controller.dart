@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:dextrologix_demo/domain/repository/home_repository.dart';
+import 'package:dextrologix_demo/domain/repository/post_repository.dart';
 import 'package:dextrologix_demo/presentation/model/post_model.dart';
 import 'package:get/get.dart';
 
@@ -17,7 +17,7 @@ class PostsController extends GetxController {
 
   Future<void> fetchPosts() async {
     productsLoading.value = true;
-    final response = await HomeRepository.instance.getPosts();
+    final response = await PostRepository.instance.getPosts();
     if (response != null) {
       try {
         final data = jsonDecode(response);
@@ -36,7 +36,7 @@ class PostsController extends GetxController {
 
   Future<void> createPost(PostModel post) async {
     productsLoading.value = true;
-    final response = await HomeRepository.instance.createPost(post);
+    final response = await PostRepository.instance.createPost(post);
     if (response != null) {
       try {
         final data = jsonDecode(response);
@@ -50,7 +50,7 @@ class PostsController extends GetxController {
 
   Future<void> updatePost(PostModel post) async {
     productsLoading.value = true;
-    final response = await HomeRepository.instance.updatePost(post);
+    final response = await PostRepository.instance.updatePost(post);
     if (response != null) {
       try {
         final data = jsonDecode(response);
@@ -67,7 +67,7 @@ class PostsController extends GetxController {
     loadingPosts[post.id!] = true;
     update();
 
-    final result = await HomeRepository.instance.deletePost(post);
+    final result = await PostRepository.instance.deletePost(post);
 
     print("show here deleted item  $result show here id ${post.id}");
     if (result) {
